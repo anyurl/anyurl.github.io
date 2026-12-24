@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; media-src https: blob:; base-uri 'none'; form-action 'none'">
 <title>Video player</title>
 <link rel="stylesheet" href="style.css">
 <script src="player.js" defer></script>
@@ -14,7 +14,13 @@
   <h1 id="title">Video player</h1>
   <p id="status" role="status"></p>
   <video id="video" controls muted playsinline hidden></video>
-  <p><a id="source" rel="noopener noreferrer" hidden>Open the original link</a></p>
+  <form id="ask" hidden>
+    <label for="token">GitHub token, for a video in a private repository</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" required>
+    <button>Save and play</button>
+    <p>Use a fine-grained token that can only read the contents of that repository, with an expiry date. It stays in this browser and is sent only to api.github.com. <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener noreferrer">Create a token</a></p>
+  </form>
+  <p><a id="source" rel="noopener noreferrer" hidden>Open the original link</a> <button id="forget" type="button" hidden>Forget token</button></p>
 </main>
 </body>
 </html>
