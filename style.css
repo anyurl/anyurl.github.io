@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { font-size: 1.1rem; overflow-wrap: anywhere; }
+video { display: block; width: 100%; max-height: 80vh; background: #000; }
+input, button { font: inherit; padding: .4rem .7rem; }
+input { width: min(28rem, 100%); box-sizing: border-box; }
+label { display: block; }
+[hidden] { display: none !important; }
